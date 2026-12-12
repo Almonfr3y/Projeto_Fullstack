@@ -15,6 +15,7 @@ export const USER_SELECT = {
   createdAt: true,
 } as const; // nunca inclui "password"
 
+// verificar usuário
 export async function GET(request: NextRequest) {
   try {
     requireRole(request, "ADMIN");

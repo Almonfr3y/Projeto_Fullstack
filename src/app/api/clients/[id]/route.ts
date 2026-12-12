@@ -4,6 +4,8 @@ import { handleApiError, ApiError } from "@/lib/api-error";
 import { requireRole } from "@/lib/auth/guards";
 import { updateClientSchema } from "@/schemas/client.schema";
 
+
+// BUSCA UM CLIENTE (QUALQUER USUÁRIO PODE)
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -19,6 +21,7 @@ export async function GET(
   }
 }
 
+//ATUALIZA UM CLIENTE APENAS ADMIN E SELLER
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -35,6 +38,7 @@ export async function PUT(
   }
 }
 
+// EXCLUI UM CLIENTE APENAS ADMIN
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }

@@ -4,6 +4,7 @@ import { handleApiError } from '@/lib/api-error';
 import { requireRole } from '@/lib/auth/guards';
 import { CategorySchema } from '@/schemas/categories.schemas';
 
+//busca uma categoria
 export async function GET() {
   try {
     const categories = await prisma.category.findMany({
@@ -15,12 +16,13 @@ export async function GET() {
   }
 }
 
+// cria uma nova categoria APENAS ADMIN
 export async function POST(request: NextRequest) {
   try {
     requireRole(request, "ADMIN", "STOCK");
 
     const body = await request.json();
-    const data = CategorySchema.parse(body); // lança ZodError se inválido
+    const data = CategorySchema.parse(body); // ZodError se for inválido
 
     const category = await prisma.category.create({ data });
     return NextResponse.json(category, { status: 201 });

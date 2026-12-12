@@ -4,7 +4,7 @@ import { handleApiError } from '@/lib/api-error';
 import { requireRole } from '@/lib/auth/guards';
 import { CategorySchema } from '@/schemas/categories.schemas';
 
-// PUT /api/categories/:id — atualiza uma categoria existente
+// PUT /api/categories/:id — atualiza uma categoria existente    APENAS ADMIN E APENAS SE TIVER ESTOQUE
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },

@@ -1,0 +1,13 @@
+.low {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.active {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.inactive {
+  opacity: 0.6;
+}
